@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctors -ABC Hospital</title>
+    <meta name="description" content="View our list of available doctors and their specialties.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <i class="fas fa-hospital-user"></i> ABC Hospital
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="doctors.html" class="active">Doctors</a></li>
+                <li><a href="beds.html">Beds</a></li>
+                <li><a href="patients.html">Patients</a></li>
+                <li><a href="register.html">Register</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>Our Medical Staff</h1>
+            <p>View the list of doctors, their departments, and current availability.</p>
+        </div>
+
+        <!-- Search Functionality (UI Representation) -->
+        <div style="margin-bottom: 1.5rem; display: flex; justify-content: flex-end;">
+            <input type="text" placeholder="Search doctors..."
+                style="padding: 0.5rem; border-radius: 6px; border: 1px solid var(--border-color); width: 250px;">
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Doctor Name</th>
+                        <th>Department</th>
+                        <th>Role</th>
+                        <th>Availability</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>D001</td>
+                        <td>Dr. Akshya </td>
+                        <td>Cardiology</td>
+                        <td>Surgeon</td>
+                        <td><span class="badge available">Available</span></td>
+                    </tr>
+                    <tr>
+                        <td>D002</td>
+                        <td>Dr. Bhavani </td>
+                        <td>Neurology</td>
+                        <td>Physician</td>
+                        <td><span class="badge duty">On Duty</span></td>
+                    </tr>
+                    <tr>
+                        <td>D003</td>
+                        <td>Dr. Calista Martin </td>
+                        <td>Pediatrics</td>
+                        <td>Pediatrician</td>
+                        <td><span class="badge available">Available</span></td>
+                    </tr>
+                    <tr>
+                        <td>D004</td>
+                        <td>Dr. Yuvashree </td>
+                        <td>Orthopedics</td>
+                        <td>Surgeon</td>
+                        <td><span class="badge occupied">Off Duty</span></td>
+                    </tr>
+                    <tr>
+                        <td>D005</td>
+                        <td>Dr. Swarnaja </td>
+                        <td>Emergency</td>
+                        <td>Chief Medical Officer</td>
+                        <td><span class="badge duty">On Duty</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ABC Hospital Management System. Academic Project.</p>
+    </footer>
+
+</body>
+
+</html>

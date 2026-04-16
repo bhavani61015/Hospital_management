@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beds Availability - ABC Hospital</title>
+    <meta name="description" content="Check live hospital bed availability for general, ICU, and emergency wards.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <i class="fas fa-hospital-user"></i> ABC Hospital
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="doctors.html">Doctors</a></li>
+                <li><a href="beds.html" class="active">Beds</a></li>
+                <li><a href="patients.html">Patients</a></li>
+                <li><a href="register.html">Register</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>Bed Availability</h1>
+            <p>Real-time overview of hospital bed occupancy across different wards.</p>
+        </div>
+
+        <!-- Bed Statistics Summary -->
+        <section class="dashboard-grid">
+            <div class="card" style="border-top: 4px solid var(--primary-color);">
+                <h3>Total Beds</h3>
+                <p style="font-size: 2rem; font-weight: bold; color: var(--text-main); margin: 0.5rem 0;">150</p>
+            </div>
+            <div class="card" style="border-top: 4px solid var(--secondary-color);">
+                <h3>Available</h3>
+                <p style="font-size: 2rem; font-weight: bold; color: var(--secondary-color); margin: 0.5rem 0;">45</p>
+            </div>
+            <div class="card" style="border-top: 4px solid #ef4444;">
+                <h3>Occupied</h3>
+                <p style="font-size: 2rem; font-weight: bold; color: #ef4444; margin: 0.5rem 0;">105</p>
+            </div>
+        </section>
+
+        <!-- Detailed Table -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bed ID</th>
+                        <th>Bed Type / Ward</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>B-101</td>
+                        <td>General Ward</td>
+                        <td><span class="badge available">Available</span></td>
+                        <td><button class="btn btn-secondary"
+                                style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Allocate</button></td>
+                    </tr>
+                    <tr>
+                        <td>B-102</td>
+                        <td>General Ward</td>
+                        <td><span class="badge occupied">Occupied</span></td>
+                        <td><button class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;"
+                                disabled>Discharge</button></td>
+                    </tr>
+                    <tr>
+                        <td>ICU-01</td>
+                        <td>ICU (Intensive Care Unit)</td>
+                        <td><span class="badge occupied">Occupied</span></td>
+                        <td><button class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;"
+                                disabled>Discharge</button></td>
+                    </tr>
+                    <tr>
+                        <td>ICU-02</td>
+                        <td>ICU (Intensive Care Unit)</td>
+                        <td><span class="badge available">Available</span></td>
+                        <td><button class="btn btn-secondary"
+                                style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Allocate</button></td>
+                    </tr>
+                    <tr>
+                        <td>EMR-01</td>
+                        <td>Emergency</td>
+                        <td><span class="badge occupied">Occupied</span></td>
+                        <td><button class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;"
+                                disabled>Discharge</button></td>
+                    </tr>
+                    <tr>
+                        <td>MAT-01</td>
+                        <td>Maternity</td>
+                        <td><span class="badge available">Available</span></td>
+                        <td><button class="btn btn-secondary"
+                                style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Allocate</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ABC Hospital Management System. Academic Project.</p>
+    </footer>
+
+</body>
+
+</html>

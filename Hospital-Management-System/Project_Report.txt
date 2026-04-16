@@ -1,0 +1,86 @@
+# Mini Project Report: ABC Hospital Management System
+
+## 1. Abstract
+The **ABC Hospital Management System** is a full-stack web application designed to digitize and streamline the core operational activities of a hospital. It provides a simple, clean, and intuitive user interface to track medical professionals, monitor real-time hospital bed availability across various wards, and securely manage patient registrations and admissions. By transitioning away from manual record-keeping, the system directly reduces administrative bottlenecks and ensures accuracy in resource allocation.
+
+---
+
+## 2. Objectives of the Project
+The primary objectives of building this proposed system are:
+* **Resource Monitoring:** To provide a live, centralized dashboard tracking the total count of occupied vs. available hospital beds.
+* **Staff Tracking:** To maintain visual records of hospital staff, their assigned departments, and their current duty/availability statuses.
+* **Patient Digital Admission:** To replace paper intake forms with digital forms. The system handles both *Staff Admissions* (assigning beds/doctors directly) and *Public Self-Registration* forms.
+* **Database Persistence:** To utilize a relational database to securely and permanently store incoming medical data.
+
+---
+
+## 3. Technologies Used
+* **Front-End (Client Side):**
+  * **HTML5:** For creating the semantic structure and layout of the application.
+  * **CSS3:** For implementing a modern, premium aesthetic including harmonious color palettes, custom Google Fonts (`Inter`), responsive flex/grid layouts, card-hover effects, and modern status badges.
+  * **JavaScript (Fetch API):** For handling dynamic form submissions without page reloads, providing a smooth User Experience.
+* **Back-End (Server Side):**
+  * **PHP:** Scripts (`get_patients.php`, `add_patient.php`) designed to securely process POST requests, map to database columns, and output structured JSON data.
+  * **XAMPP / Apache:** Local development web server utilized to run the backend routing.
+* **Database:**
+  * **MySQL:** Used for building a strictly relational database (`hospital_management`) to ensure data integrity using Primary and Foreign Keys.
+
+---
+
+## 4. System Modules
+### A. The Dashboard (Home Module)
+Serves as the central navigation hub with an overview section showcasing critical live statistics: total doctors, total beds, and available beds.
+
+### B. Doctors Module
+Displays a stylized UI table listing all medical professionals in the facility. It tracks their unique ID, name, specialized department (e.g., Cardiology, Pediatrics), and uses colored tags to display duty availability.
+
+### C. Beds Module
+Allows administrative staff to instantly see exactly which beds in which wards (General, Emergency, ICU, Maternity) are available.
+
+### D. Patient Management Module
+Contains an interactive submission form allowing hospital admins to submit a patient's core biometrics (Name, Age, Disease) and directly allocate an available Doctor and Bed to them. This instantly populates an attached In-Patient records table.
+
+---
+
+## 5. Database Design & Schema
+The database (`hospital_management`) is normalized perfectly across 3 connected tables:
+
+**1. Doctors Table**
+* `doctor_id` (Primary Key, INT, Auto-Increment)
+* `doctor_name` (VARCHAR)
+* `department` (VARCHAR)
+* `role` (VARCHAR)
+* `availability` (VARCHAR)
+
+**2. Beds Table**
+* `bed_id` (Primary Key, VARCHAR)
+* `bed_type` (VARCHAR)
+* `status` (VARCHAR - Default: 'Available')
+
+**3. Patients Table (Relational)**
+* `patient_id` (Primary Key, INT, Auto-Increment)
+* `patient_name` (VARCHAR)
+* `age` (INT)
+* `disease` (VARCHAR)
+* `doctor_id` (Foreign Key -> Doctors)
+* `bed_id` (Foreign Key -> Beds)
+
+---
+
+## 6. Real-World Workflows Handled
+1. **Admission:** When a patient is submitted, the PHP API securely inserts the record into the database via SQL `INSERT`.
+2. **Resource Freezing:** During the patient insertion, a secondary SQL `UPDATE` command automatically transitions the newly assigned Bed's status from 'Available' to 'Occupied'.
+3. **Data Retrieval:** When the Patient Records page opens, an SQL `LEFT JOIN` query automatically retrieves and stitches the relational data together, mapping the bare Doctor IDs to the actual Doctor Names for the viewer.
+
+---
+
+## 7. Conclusion
+The ABC Hospital Management System successfully achieves all base objectives required for a modern, functional medical resource application. It demonstrates the seamless integration of a responsive frontend user interface with a robust, relational SQL backend. The implementation perfectly serves as a core foundation for hospital administration.
+
+---
+
+## 8. Future Enhancements
+Should the project be expanded into a higher-tier commercial application in the future, the following features would be implemented:
+* **Admin Authentication:** A secure login portal to ensure only authorized hospital staff can edit bed allocations (Using session tokens).
+* **Billing & Pharmacy Module:** Automatically calculating surgical or daily bed costs upon patient discharge.
+* **Archival System:** Instead of strictly deleting patients (`DELETE FROM Patients`), adding a `discharge_date` column to store historical records.

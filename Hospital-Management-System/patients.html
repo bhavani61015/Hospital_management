@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABC Hospital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <i class="fas fa-hospital-user"></i> ABC Hospital
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="doctors.html">Doctors</a></li>
+                <li><a href="beds.html">Beds</a></li>
+                <li><a href="patients.html" class="active">Patients</a></li>
+                <li><a href="register.html">Register</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>Patient Records</h1>
+            <p>Manage patient admissions, assignments, and records.</p>
+        </div>
+
+        <!-- Add Patient Form -->
+        <div class="form-container" style="margin-bottom: 3rem;">
+            <h2 style="margin-bottom: 1.5rem; text-align: center;"><i class="fas fa-user-plus"></i> Admit New Patient
+            </h2>
+            <form id="addPatientForm" action="#" method="POST">
+                <div class="form-group">
+                    <label for="pName">Patient Full Name</label>
+                    <input type="text" id="pName" placeholder="e.g. John Doe" required>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="pAge">Age</label>
+                        <input type="number" id="pAge" min="0" max="150" placeholder="e.g. 45" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pDisease">Disease / Condition</label>
+                        <input type="text" id="pDisease" placeholder="e.g. Viral Fever" required>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="doctorAssign">Assign Doctor</label>
+                        <select id="doctorAssign" required>
+                            <option value="">-- Select Doctor --</option>
+                            <option value="1">Dr. Swarnaja (Emergency)</option>
+                            <option value="2">Dr. Akshya (Cardiology)</option>
+                            <option value="3">Dr. Calista Martin (Pediatrics)</option>
+                            <option value="4">Dr. Bhavani (Neurology)</option>
+                            <option value="5">Dr. Yuvashree (Orthopedics)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bedAssign">Allocate Bed</label>
+                        <select id="bedAssign" required>
+                            <option value="">-- Select Bed --</option>
+                            <option value="B-101">B-101 (General)</option>
+                            <option value="ICU-02">ICU-02 (ICU)</option>
+                            <option value="MAT-01">MAT-01 (Maternity)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn" style="width: 100%;">Register Patient</button>
+            </form>
+        </div>
+
+        <!-- Patient Records Table -->
+        <h2 style="margin-bottom: 1rem;">Current In-Patients</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Disease</th>
+                        <th>Assigned Doctor</th>
+                        <th>Bed Number</th>
+                    </tr>
+                </thead>
+                <tbody id="patientTableBody">
+                    <tr>
+                        <td>P-1001</td>
+                        <td>Alice Smith</td>
+                        <td>29</td>
+                        <td>Appendicitis</td>
+                        <td>Dr. Swarnaja (Emergency)</td>
+                        <td>B-102</td>
+                    </tr>
+                    <tr>
+                        <td>P-1002</td>
+                        <td>Robert Johnson</td>
+                        <td>54</td>
+                        <td>Cardiac Arrest</td>
+                        <td>Dr. Akshya (Cardiology)</td>
+                        <td>ICU-01</td>
+                    </tr>
+                    <tr>
+                        <td>P-1003</td>
+                        <td>Tommy Boy</td>
+                        <td>8</td>
+                        <td>Severe Asthma</td>
+                        <td>Dr. Calista Martin (Pediatrics)</td>
+                        <td>EMR-01</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ABC Hospital Management System. Academic Project.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

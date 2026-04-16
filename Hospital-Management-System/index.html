@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABC Hospital Management System</title>
+    <meta name="description" content="A simple and clean Hospital Resource Management System.">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <i class="fas fa-hospital-user"></i> ABC Hospital
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="doctors.html">Doctors</a></li>
+                <li><a href="beds.html">Beds</a></li>
+                <li><a href="patients.html">Patients</a></li>
+                <li><a href="register.html">Register</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Welcome to ABC Hospital</h1>
+            <p>Providing exceptional healthcare services with state-of-the-art facilities and experienced medical
+                professionals. Efficiently managing resources to serve you better.</p>
+            <a href="register.html" class="btn">Self Register</a>
+            <a href="doctors.html" class="btn btn-secondary" style="margin-left: 10px;">View Doctors</a>
+        </section>
+
+        <!-- Dashboard / Overview -->
+        <section class="dashboard-grid">
+            <div class="card">
+                <i class="fas fa-user-md"></i>
+                <h3>24+</h3>
+                <p>Available Doctors</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-bed"></i>
+                <h3>150</h3>
+                <p>Total Beds</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-procedures"></i>
+                <h3>45</h3>
+                <p>Available Beds</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-users"></i>
+                <h3>1.2k+</h3>
+                <p>Patients Treated</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ABC Hospital Management System. Academic Project.</p>
+    </footer>
+
+</body>
+
+</html>
